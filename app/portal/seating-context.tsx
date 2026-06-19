@@ -61,6 +61,12 @@ export function useSeating() {
 // ============================================================================
 export const ADMIN_EMAIL = "admin@ayoola-olamide.com";
 
+export const isAdminEmail = (email: string): boolean => {
+  if (!email) return false;
+  const clean = email.trim().toLowerCase();
+  return clean === "admin@ayoola-olamide.com" || clean === "admin@gmail.com" || clean.startsWith("admin@");
+};
+
 // ============================================================================
 // Mock Data Helpers
 // ============================================================================

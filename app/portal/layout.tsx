@@ -8,7 +8,7 @@ import {
   UserRole,
   Guest,
   SeatingContext,
-  ADMIN_EMAIL,
+  isAdminEmail,
   generateInitialGuests,
 } from "./seating-context";
 
@@ -44,10 +44,13 @@ function Sidebar({ role, active, onNavigate, onSignOut }: SidebarProps) {
 
   const navLink = (id: NavItem, label: string) => {
     const isActive = active === id;
+    const initial = label.replace("My ", "").replace("Our ", "").replace("Order of ", "")[0];
     return (
       <button
         key={id}
         onClick={() => onNavigate(id)}
+        className="sidebar-nav-btn"
+        data-active={isActive ? "true" : "false"}
         style={{
           width: "100%",
           textAlign: "left",
@@ -68,6 +71,7 @@ function Sidebar({ role, active, onNavigate, onSignOut }: SidebarProps) {
         }}
       >
         <span
+          className="nav-dot"
           style={{
             width: 5,
             height: 5,
@@ -76,9 +80,14 @@ function Sidebar({ role, active, onNavigate, onSignOut }: SidebarProps) {
             border: isActive ? "none" : `1px solid ${T.lilacMid}`,
             flexShrink: 0,
             transition: "background 0.15s",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
-        />
-        {label}
+        >
+          <span className="nav-initial" style={{ display: "none" }}>{initial}</span>
+        </span>
+        <span className="nav-label">{label}</span>
       </button>
     );
   };
@@ -221,7 +230,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
       ? localStorage.getItem("userEmail") || ""
       : "";
     setUserEmail(storedEmail);
-    setUserRole(storedEmail.toLowerCase() === ADMIN_EMAIL ? "admin" : "guest");
+    setUserRole(isAdminEmail(storedEmail) ? "admin" : "guest");
     setMounted(true);
   }, []);
 
@@ -322,13 +331,100 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
 
         @media (max-width: 767px) {
           .sidebar-aside {
+            width: 64px !important;
+            min-width: 64px !important;
+            padding: 0 0 16px !important;
+          }
+          .sidebar-branding {
+            padding: 20px 0 16px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+          }
+          .sidebar-monogram {
+            position: static !important;
+            width: auto !important;
+            height: auto !important;
+            display: flex !important;
+            justify-content: center !important;
+            margin: 0 !important;
+          }
+          .sidebar-monogram span {
+            position: static !important;
+            font-size: 20px !important;
+            line-height: 1 !important;
+          }
+          .sidebar-monogram span:nth-child(2) {
+            font-size: 13px !important;
+            margin: 0 2px !important;
+          }
+          .sidebar-branding-text,
+          .sidebar-section-title,
+          .nav-label {
             display: none !important;
           }
-          .mobile-bottom-nav {
+          .sidebar-nav-btn {
+            padding: 8px 0 !important;
+            justify-content: center !important;
+          }
+          .nav-dot {
+            width: 32px !important;
+            height: 32px !important;
+            border-radius: 50% !important;
             display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: all 0.2s !important;
+          }
+          .nav-initial {
+            display: block !important;
+            font-family: ${T.sans} !important;
+            font-size: 11px !important;
+            font-weight: 500 !important;
+            text-transform: uppercase !important;
+          }
+          .sidebar-signout-btn {
+            padding: 8px 0 !important;
+            text-align: center !important;
+            font-size: 0 !important;
+            border-radius: 50% !important;
+            width: 32px !important;
+            height: 32px !important;
+            margin: 0 auto !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+          }
+          .sidebar-signout-btn::after {
+            content: "×" !important;
+            font-size: 20px !important;
+            color: ${T.inkMuted} !important;
+          }
+          
+          /* Inactive states on mobile */
+          .sidebar-nav-btn .nav-dot {
+            background: transparent !important;
+            border: 1px solid ${T.lilacLight} !important;
+          }
+          .sidebar-nav-btn .nav-initial {
+            color: ${T.inkMuted} !important;
+          }
+          /* Active states on mobile */
+          .sidebar-nav-btn[data-active="true"] .nav-dot {
+            background: ${T.lilacLight} !important;
+            border: 1px solid ${T.lilacMid} !important;
+          }
+          .sidebar-nav-btn[data-active="true"] .nav-initial {
+            color: ${T.ink} !important;
+            font-weight: 600 !important;
+          }
+
+          .mobile-bottom-nav {
+            display: none !important;
           }
           .workspace-container {
-            padding-bottom: 64px !important;
+            padding-bottom: 0 !important;
+            overflow-x: hidden !important;
           }
           .top-bar-header {
             padding: 0 16px !important;

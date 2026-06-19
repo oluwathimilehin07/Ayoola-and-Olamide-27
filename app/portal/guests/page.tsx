@@ -140,14 +140,16 @@ export default function GuestsPage() {
             gap: 8px !important;
           }
           .guests-metric-card {
-            padding: 12px 16px !important;
-            min-width: 140px !important;
+            padding: 12px 14px !important;
+            flex: 1 1 calc(50% - 8px) !important;
+            min-width: 110px !important;
           }
           .guests-metric-val {
-            font-size: 26px !important;
+            font-size: 24px !important;
           }
           .guests-directory-container {
             padding: 16px 16px 40px !important;
+            overflow-x: hidden !important;
           }
           .desktop-row {
             display: none !important;
@@ -161,7 +163,7 @@ export default function GuestsPage() {
             flex-direction: column !important;
             align-items: flex-start !important;
             gap: 8px !important;
-            padding: 16px 20px !important;
+            padding: 12px 16px !important;
             border-bottom: 1px solid ${T.lilacLight} !important;
           }
           .mobile-info-row {

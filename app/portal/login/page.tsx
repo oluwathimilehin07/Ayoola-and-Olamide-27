@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ADMIN_EMAIL } from "../seating-context";
+import { isAdminEmail } from "../seating-context";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -23,7 +23,7 @@ export default function LoginPage() {
     await new Promise((r) => setTimeout(r, 800));
     setLoading(false);
 
-    if (normalizedEmail === ADMIN_EMAIL) {
+    if (isAdminEmail(normalizedEmail)) {
       router.push("/portal/seating");
     } else {
       router.push("/portal/invitation");

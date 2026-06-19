@@ -550,22 +550,24 @@ export default function SeatingPage() {
             gap: 8px !important;
           }
           .seating-metric-card {
-            padding: 12px 16px !important;
-            min-width: 140px !important;
+            padding: 12px 14px !important;
+            flex: 1 1 calc(50% - 8px) !important;
+            min-width: 110px !important;
           }
           .seating-metric-val {
-            font-size: 26px !important;
+            font-size: 24px !important;
           }
           .seating-grid-container {
             padding: 16px 16px 40px !important;
+            overflow-x: hidden !important;
           }
           .seating-drawer {
             width: 100% !important;
             right: ${selectedTableId !== null ? "0" : "-100%"} !important;
           }
           .seating-grid-list {
-            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;
-            gap: 10px !important;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important;
+            gap: 8px !important;
           }
         }
       ` }} />

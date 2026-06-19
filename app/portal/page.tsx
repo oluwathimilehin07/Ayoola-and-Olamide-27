@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { ADMIN_EMAIL } from "./seating-context";
+import { isAdminEmail } from "./seating-context";
 
 export default function PortalIndexPage() {
   const router = useRouter();
@@ -11,7 +11,7 @@ export default function PortalIndexPage() {
     const email = localStorage.getItem("userEmail") || "";
     if (!email) {
       router.replace("/portal/login");
-    } else if (email.toLowerCase() === ADMIN_EMAIL) {
+    } else if (isAdminEmail(email)) {
       router.replace("/portal/seating");
     } else {
       router.replace("/portal/invitation");
