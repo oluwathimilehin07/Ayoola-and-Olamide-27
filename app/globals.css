@@ -1,0 +1,29 @@
+:root {
+  --color-canvas: #F7F4FA;      /* Soft lilac-white base */
+  --color-surface: #FFFFFF;     /* Card surfaces */
+  --color-lilac-light: #EDE8F5; /* Subtle section tints */
+  --color-lilac-mid: #D4C9EC;   /* Dividers, borders */
+  --color-beige: #E8DFD0;       /* Button fills, active states */
+  --color-beige-dark: #C9B99A;  /* Button hover, border accents */
+  --color-ink: #1C1A22;         /* Primary text — charcoal, never pure black */
+  --color-ink-muted: #6B6577;   /* Secondary labels, captions */
+  
+  --font-serif: 'Cormorant Garamond', Georgia, serif;   /* Display titles */
+  --font-sans: 'DM Sans', system-ui, sans-serif;       /* UI labels, body */
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
